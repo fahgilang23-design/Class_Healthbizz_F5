@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Resmi Kelas XII F5</title>
+    <style>
+        /* --- Reset & Dasar --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* --- Navigasi Atas --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            flex-wrap: wrap;
+        }
+        nav a {
+            text-decoration: none;
+            color: #4f46e5;
+            font-weight: bold;
+            font-size: 0.9rem;
+            padding: 5px 10px;
+            transition: 0.3s;
+        }
+        nav a:hover {
+            background: #4f46e5;
+            color: white;
+            border-radius: 5px;
+        }
+
+        /* --- Hero Section (Background Awalan) --- */
+        .hero {
+            height: 100vh; 
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('IMG-20260508-WA0035.jpg'); /* Menggunakan nama file foto lokal */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 0 1rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+        }
+
+        /* --- Layout Umum --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 4rem 1.5rem;
+        }
+        section {
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+        }
+        h2 {
+            text-align: center;
+            color: #4f46e5;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+            position: relative;
+        }
+        h2::after {
+            content: '';
+            width: 50px;
+            height: 4px;
+            background: #06b6d4;
+            display: block;
+            margin: 10px auto;
+        }
+
+        /* --- Grid System --- */
+        .grid-box {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+        }
+        .card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            overflow: hidden;
+        }
+        
+        /* --- UKURAN FOTO KARTU UMUM --- */
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        /* --- KHUSUS FOTO ANGGOTA (POTRET / RASIO 3:4) --- */
+        .member-card img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 3 / 4; /* Mengunci rasio foto menjadi 3:4 */
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        /* --- Rasio & Tabel --- */
+        .ratio-flex {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .ratio-item {
+            flex: 1;
+            padding: 1rem;
+            border-radius: 10px;
+            color: white;
+        }
+        .table-wrap {
+            overflow-x: auto;
+            background: white;
+            border-radius: 10px;
+            padding: 1rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 400px;
+        }
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+        th { background: #f8fafc; color: #4f46e5; }
+
+        /* --- Sosmed Terbawah --- */
+        .sosmed-section {
+            text-align: center;
+            padding: 3rem 1rem;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-top: 3rem;
+        }
+        .sosmed-btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #4f46e5;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            margin: 8px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+        .sosmed-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* --- Media Query untuk HP --- */
+        @media (max-width: 768px) {
+            .hero {
+                background-attachment: scroll; /* Agar background lancar saat di-scroll di HP */
+            }
+        }
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2.2rem; }
+            nav { padding: 0.5rem; gap: 5px; }
+            nav a { font-size: 0.75rem; padding: 3px 5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#struktur">STRUKTUR</a>
+        <a href="#anggota">ANGGOTA</a>
+        <a href="#jadwal">JADWAL</a>
+        <a href="#prestasi">PRESTASI</a>
+        <a href="#gallery">GALERI</a>
+    </nav>
+
+    <div class="hero" id="home">
+        <h1>Healthbizz F5</h1>
+        <p>Bersatu dalam Perbedaan, Kuat dalam Persaudaraan. Selamat datang di portal resmi kelas kami.</p>
+        
+        <div style="margin-top: 2rem; width: 100%; max-width: 400px;">
+            <div class="ratio-flex">
+                <div class="ratio-item" style="background: #16a34a;">
+                    <b>Laki-laki</b><br><span style="font-size: 1.5rem;">12</span>
+                </div>
+                <div class="ratio-item" style="background: #db2777;">
+                    <b>Perempuan</b><br><span style="font-size: 1.5rem;">15</span>
+                </div>
+            </div>
+            <p style="text-shadow: 1px 1px 5px rgba(0,0,0,0.8);">Total Siswa: 37</p>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <section id="struktur">
+            <h2>Struktur Organisasi</h2>
+            <div class="grid-box">
+                <div class="card" style="border-top: 4px solid #4f46e5;">
+                    <h3>Wali Kelas</h3>
+                    <p>Evi Lestari, S.Pd</p>
+                </div>
+                <div class="card" style="border-top: 4px solid #06b6d4;">
+                    <h3>Ketua Kelas</h3>
+                    <p>Rafa Rafael</p>
+                </div>
+                <div class="card" style="border-top: 4px solid #06b6d4;">
+                    <h3>Wakil Ketua Kelas</h3>
+                    <p>Adita Miptahudin</p>
+                </div>
+                <div class="card" style="border-top: 4px solid #f59e0b;">
+                    <h3>Sekretaris 1</h3>
+                    <p>Siti Ropi'ah</p>
+                </div>
+                <div class="card" style="border-top: 4px solid #f59e0b;">
+                    <h3>Sekretaris 2</h3>
+                    <p>Naswa Istiqomah p.</p>
+                </div>
+                <div class="card" style="border-top: 4px solid #ec4899;">
+                    <h3>Bendahara 1</h3>
+                    <p>Rima Melati G.</p>
+                </div>
+                <div class="card" style="border-top: 4px solid #ec4899;">
+                    <h3>Bendahara 2</h3>
+                    <p>Ismi Syarifatun N.</p>
+                </div>
+                <div class="card" style="border-top: 4px solid #10b981;">
+                    <h3>Seksi Keamanan</h3>
+                    <p>M.Angga Dinata</p>
+                </div>
+                <div class="card" style="border-top: 4px solid #10b981;">
+                    <h3>Seksi Kebersihan</h3>
+                    <p>Gilang Fahlevi</p>
+                </div>
+                <div class="card" style="border-top: 4px solid #10b981;">
+                    <h3>Seksi Keagamaan</h3>
+                    <p>Restu Citra R.</p>
+                </div>
+                <div class="card" style="border-top: 4px solid #10b981;">
+                    <h3>Seksi Olahraga</h3>
+                    <p>Jayadi</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="anggota">
+            <h2>Anggota Kelas</h2>
+            <div class="grid-box">
+                <div class="card member-card">
+                    <img src=IMG-20260701-WA0069.jpg alt="Foto Gilang">
+                    <h4>Gilang Fahlevi</h4>
+                    <p style="color: #e1306c;">IG: @fahgilang_23</p>
+                    <p style="color: #000;">TT: @fahgilang_2307</p>
+                </div>
+                <div class="card member-card">
+                    <img src="https://via.placeholder.com/300x400" alt="Foto Dewi">
+                    <h4>Dewi Sartika</h4>
+                    <p style="color: #e1306c;">IG: @dewi_s</p>
+                    <p style="color: #888;">TT: -</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="jadwal">
+            <h2>Jadwal Kelas</h2>
+            <div class="grid-box">
+                <div class="table-wrap">
+                    <h3 style="margin-bottom: 10px; color: #4f46e5;">Pelajaran</h3>
+                    <table>
+                        <tr><th>Hari</th><th>Mapel</th></tr>
+                        <tr><td>Senin</td><td>Matematika, B. Indo, Agama</td></tr>
+                        <tr><td>Selasa</td><td>Fisika, Kimia, B. Inggris</td></tr>
+                        <tr><td>Rabu</td><td>Biologi, Sejarah, Olahraga</td></tr>
+                        <tr><td>Kamis</td><td>Sosiologi, Geografi</td></tr>
+                        <tr><td>Jumat</td><td>PKn, Prakarya</td></tr>
+                    </table>
+                </div>
+                <div class="table-wrap">
+                    <h3 style="margin-bottom: 10px; color: #4f46e5;">Piket Kebersihan</h3>
+                    <table>
+                        <tr><th>Hari</th><th>Petugas</th></tr>
+                        <tr><td>Senin</td><td>Andi, Budi, Citra, Dewi</td></tr>
+                        <tr><td>Selasa</td><td>Eko, Fani, Gita, Hadi</td></tr>
+                        <tr><td>Rabu</td><td>Indra, Julia, Kevin, Lestari</td></tr>
+                        <tr><td>Kamis</td><td>Maman, Nina, Omar, Puput</td></tr>
+                        <tr><td>Jumat</td><td>Rian, Sinta, Tono, Utama</td></tr>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="prestasi">
+            <h2>Prestasi Kelas</h2>
+            <div class="grid-box">
+                <div class="card">
+                    <img src="https://via.placeholder.com/400x250" alt="Lomba">
+                    <h4>Juara 1 Kebersihan Kelas</h4>
+                    <p>Tingkat Sekolah</p>
+                </div>
+                <div class="card">
+                    <img src="https://via.placeholder.com/400x250" alt="Lomba">
+                    <h4>Ahmad Rafli</h4>
+                    <p>Juara 2 Olimpiade Matematika</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery">
+            <h2>Gallery Foto</h2>
+            <div class="grid-box">
+                <div class="card"><img src="https://via.placeholder.com/300" alt="Galeri"><p>Studi Tur</p></div>
+                <div class="card"><img src="https://via.placeholder.com/300" alt="Galeri"><p>Classmeeting</p></div>
+                <div class="card"><img src="https://via.placeholder.com/300" alt="Galeri"><p>Ulang Tahun Kelas</p></div>
+            </div>
+        </section>
+
+        <div class="sosmed-section">
+            <h3 style="margin-bottom: 10px; color: #333;">Media Sosial Resmi Kelas</h3>
+            <p style="color: #666; margin-bottom: 1.5rem;">Yuk ikuti dokumentasi dan keseruan kegiatan harian kelas kami melalui link di bawah ini:</p>
+            <a href="https://instagram.com/username_kelas" class="sosmed-btn" target="_blank">📸 Instagram @kelas</a>
+            <a href="https://tiktok.com/@username_kelas" class="sosmed-btn" style="background: #000;" target="_blank">🎵 TikTok @kelas</a>
+        </div>
+
+    </div>
+
+    <footer style="text-align: center; padding: 2rem; background: #ddd; margin-top: 3rem;">
+        <p>&copy; 2026 Website Resmi Kelas XII F5</p>
+    </footer>
+
+</body>
+</html>
